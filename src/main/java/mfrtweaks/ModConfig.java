@@ -1,0 +1,144 @@
+package mfrtweaks;
+
+import java.io.File;
+
+import net.minecraftforge.common.config.Configuration;
+
+/**
+ * Settings. Read once in preInit, and also read early (before mods load) by the late mixin
+ * loader so that disabled fixes are never applied.
+ */
+public final class ModConfig {
+
+    public static final String CAT_COMPAT = "compat";
+    public static final String CAT_BLACKLIST = "blacklists";
+    public static final String CAT_LASER = "laserdrill";
+    public static final String CAT_XP = "xpfluids";
+    public static final String CAT_HARVESTER = "harvester";
+    public static final String CAT_GRINDER = "grinder";
+
+    // compat
+    public static boolean autoLogs = true;
+    public static boolean autoLeaves = true;
+    public static boolean autoSaplings = true;
+    public static boolean autoCrops = true;
+    public static boolean autoSeeds = true;
+    public static boolean biomesOPlenty = true;
+    public static String[] autoBlacklist = new String[0];
+    public static boolean writeReport = true;
+
+    // blacklists
+    public static boolean bossesSafariNet = true;
+    public static boolean bossesAutoSpawner = true;
+    public static boolean bossesGrinder = true;
+    public static String[] safariNetBlacklist = new String[0];
+    public static String[] autoSpawnerBlacklist = new String[0];
+    public static String[] grinderBlacklist = new String[0];
+
+    // laser drill
+    public static boolean laserPreferMods = true;
+    public static String[] laserPreferredMods = { "gregtech" };
+    public static String[] laserExtraOres = {
+        "oreBauxite=40", "oreIlmenite=20", "oreGalena=40", "oreSphalerite=40", "orePyrite=40",
+        "oreChalcopyrite=40", "oreTetrahedrite=40", "oreMagnetite=60", "oreCassiterite=40",
+        "oreGarnierite=30", "orePentlandite=30", "oreCobaltite=20", "oreScheelite=10", "oreTungstate=10",
+        "oreMolybdenite=20", "oreBastnasite=20", "oreMonazite=20", "oreGraphite=30", "oreSalt=40",
+        "oreRockSalt=40", "oreLepidolite=20", "oreSpodumene=20", "oreStibnite=20", "oreSaltpeter=30",
+        "oreSoapstone=20", "oreTalc=20", "oreGlauconite=20", "oreBeryllium=10", "oreThorium=10",
+        "oreUraninite=10", "orePitchblende=10", "oreChromite=10", "oreVanadiumMagnetite=10" };
+
+    // xp fluids
+    public static boolean xpAcceptForeign = true;
+    public static String[] xpFluids = { "xpjuice=20" };
+    public static String xpOutputFluid = "mobessence";
+
+    // harvester
+    public static boolean harvesterFixGourds = true;
+    public static boolean harvesterCapTreeRadius = true;
+    public static int harvesterTreeRadius = 24;
+    public static boolean harvesterNodeBudget = true;
+    public static int harvesterNodesPerTick = 1024;
+
+    // grinder
+    public static boolean grinderFakePlayer = true;
+    public static int grinderLooting = 0;
+
+    private static Configuration config;
+
+    private ModConfig() {}
+
+    public static void load(File file) {
+        config = new Configuration(file);
+        config.load();
+        Configuration c = config;
+
+        c.setCategoryComment(
+            CAT_COMPAT,
+            "Registers blocks from other mods with MFR's Harvester, Planter and Fertilizer. Only blocks that no mod has"
+                + " registered yet are touched, so mods with their own MFR support keep their handlers.");
+        autoLogs = c.getBoolean("autoLogs", CAT_COMPAT, autoLogs,
+            "Register unhandled logs (BlockLog subclasses and 'logWood' ore dictionary blocks) for the Harvester.");
+        autoLeaves = c.getBoolean("autoLeaves", CAT_COMPAT, autoLeaves,
+            "Register unhandled leaves (BlockLeaves subclasses and 'treeLeaves' ore dictionary blocks) for the Harvester.");
+        autoSaplings = c.getBoolean("autoSaplings", CAT_COMPAT, autoSaplings,
+            "Register unhandled saplings (BlockSapling subclasses and 'treeSapling' ore dictionary items) for the Planter and Fertilizer.");
+        autoCrops = c.getBoolean("autoCrops", CAT_COMPAT, autoCrops,
+            "Register unhandled BlockCrops subclasses for the Harvester (when no longer growable) and the Fertilizer.");
+        autoSeeds = c.getBoolean("autoSeeds", CAT_COMPAT, autoSeeds,
+            "Register unhandled seed items (IPlantable items that plant a crop) for the Planter.");
+        biomesOPlenty = c.getBoolean("biomesOPlenty", CAT_COMPAT, biomesOPlenty,
+            "Biomes O' Plenty support: logs, leaves, petals, saplings, bamboo, and apple/persimmon picking with the Fruit Picker.");
+        autoBlacklist = c.getStringList("autoBlacklist", CAT_COMPAT, autoBlacklist,
+            "Block or item registry names (modid:name) the automatic registration must skip.");
+        writeReport = c.getBoolean("writeReport", CAT_COMPAT, writeReport,
+            "Write config/mfrtweaks-report.txt listing everything this mod registered.");
+
+        c.setCategoryComment(CAT_BLACKLIST, "Extra MFR blacklists. Entity names are EntityList names, e.g. 'Thaumcraft.Golem'.");
+        bossesSafariNet = c.getBoolean("bossesSafariNet", CAT_BLACKLIST, bossesSafariNet,
+            "Safari nets cannot capture boss mobs (any entity with a boss health bar).");
+        bossesAutoSpawner = c.getBoolean("bossesAutoSpawner", CAT_BLACKLIST, bossesAutoSpawner,
+            "The Auto-Spawner cannot spawn boss mobs.");
+        bossesGrinder = c.getBoolean("bossesGrinder", CAT_BLACKLIST, bossesGrinder,
+            "The Grinder ignores boss mobs.");
+        safariNetBlacklist = c.getStringList("safariNet", CAT_BLACKLIST, safariNetBlacklist, "Extra entities safari nets cannot capture.");
+        autoSpawnerBlacklist = c.getStringList("autoSpawner", CAT_BLACKLIST, autoSpawnerBlacklist, "Extra entities the Auto-Spawner cannot spawn.");
+        grinderBlacklist = c.getStringList("grinder", CAT_BLACKLIST, grinderBlacklist, "Extra entities the Grinder ignores.");
+
+        c.setCategoryComment(CAT_LASER, "Laser Drill ore list.");
+        laserPreferMods = c.getBoolean("preferMods", CAT_LASER, laserPreferMods,
+            "Swap each Laser Drill ore for the same ore dictionary ore from the first mod in 'preferredMods' that has it.");
+        laserPreferredMods = c.getStringList("preferredMods", CAT_LASER, laserPreferredMods, "Mod ids, most preferred first.");
+        laserExtraOres = c.getStringList("extraOres", CAT_LASER, laserExtraOres,
+            "Extra ores, as oreDictName=weight or oreDictName=weight=focusColor (0-15). Skipped if no mod adds the ore.");
+
+        c.setCategoryComment(CAT_XP, "Experience fluid interoperability. MFR mob essence is 66.67 mB per experience point.");
+        xpAcceptForeign = c.getBoolean("acceptForeign", CAT_XP, xpAcceptForeign,
+            "MFR machines that use mob essence also accept the fluids in 'fluids', converted by experience value.");
+        xpFluids = c.getStringList("fluids", CAT_XP, xpFluids,
+            "Other experience fluids as fluidName=mBPerExperiencePoint. EnderIO and OpenBlocks liquid XP is xpjuice=20.");
+        xpOutputFluid = c.getString("outputFluid", CAT_XP, xpOutputFluid,
+            "Fluid the Grinder and Sewer make from experience. 'mobessence' keeps MFR's behaviour; any fluid in 'fluids' works (e.g. xpjuice).");
+
+        c.setCategoryComment(CAT_HARVESTER, "Harvester fixes and performance limits. Changes need a restart.");
+        harvesterFixGourds = c.getBoolean("fixGourdSearch", CAT_HARVESTER, harvesterFixGourds,
+            "Fix MFR checking the wrong Z position when looking for pumpkins and melons next to their stems.");
+        harvesterCapTreeRadius = c.getBoolean("capTreeRadius", CAT_HARVESTER, harvesterCapTreeRadius,
+            "Limit how far a single tree cut may spread sideways from the trunk the Harvester found. MFR's default"
+                + " (512) lets it walk through a whole forest canopy at once.");
+        harvesterTreeRadius = c.getInt("treeRadius", CAT_HARVESTER, harvesterTreeRadius, 4, 512,
+            "Sideways tree search radius when capTreeRadius is on. MFR's own Tree.MaxHorizontal still applies if smaller.");
+        harvesterNodeBudget = c.getBoolean("nodeBudget", CAT_HARVESTER, harvesterNodeBudget,
+            "Limit how many queued tree blocks one Harvester may examine in a single tick.");
+        harvesterNodesPerTick = c.getInt("nodesPerTick", CAT_HARVESTER, harvesterNodesPerTick, 16, 65536,
+            "Queued tree blocks examined per tick when nodeBudget is on.");
+
+        c.setCategoryComment(CAT_GRINDER, "Grinder kill handling.");
+        grinderFakePlayer = c.getBoolean("fakePlayerKills", CAT_GRINDER, grinderFakePlayer,
+            "Kill mobs as a fake player, so mod drops that need a player kill (and player-kill experience) work. Players"
+                + " caught in a Grinder are still hurt the MFR way.");
+        grinderLooting = c.getInt("looting", CAT_GRINDER, grinderLooting, 0, 10,
+            "Looting level of the fake player's weapon when fakePlayerKills is on. 0 = no looting.");
+
+        if (c.hasChanged()) c.save();
+    }
+}
