@@ -19,6 +19,7 @@ import mfrtweaks.ModConfig;
 import powercrystals.minefactoryreloaded.api.IFactoryHarvestable;
 import powercrystals.minefactoryreloaded.core.IHarvestManager;
 import powercrystals.minefactoryreloaded.core.SideOffset;
+import powercrystals.minefactoryreloaded.setup.MFRConfig;
 import powercrystals.minefactoryreloaded.tile.machine.TileEntityHarvester;
 
 /**
@@ -62,7 +63,8 @@ public abstract class MixinTileEntityHarvester {
         at = @At(
             value = "FIELD",
             target = "Lpowercrystals/minefactoryreloaded/setup/MFRConfig;treeSearchMaxHorizontal:Lnet/minecraftforge/common/config/Property;"))
-    private Property mfrtweaks$capTreeRadius(Property mfrValue) {
+    private Property mfrtweaks$capTreeRadius() {
+        Property mfrValue = MFRConfig.treeSearchMaxHorizontal;
         if (!ModConfig.harvesterCapTreeRadius || mfrValue.getInt() <= ModConfig.harvesterTreeRadius) return mfrValue;
         return new Property(mfrValue.getName(), String.valueOf(ModConfig.harvesterTreeRadius), Property.Type.INTEGER);
     }

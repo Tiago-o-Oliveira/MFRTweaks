@@ -17,7 +17,7 @@ public final class Blacklists {
 
     @SuppressWarnings("unchecked")
     public static void register(Report report) {
-        Map<String, Class<?>> byName = EntityList.stringToClassMapping;
+        Map<String, Class<?>> byName = (Map<String, Class<?>>) (Map<?, ?>) EntityList.stringToClassMapping;
         for (Map.Entry<String, Class<?>> e : byName.entrySet()) {
             Class<?> c = e.getValue();
             if (c == null || !IBossDisplayData.class.isAssignableFrom(c) || !EntityLivingBase.class.isAssignableFrom(c))
