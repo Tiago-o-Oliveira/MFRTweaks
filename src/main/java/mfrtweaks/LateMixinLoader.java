@@ -30,6 +30,10 @@ public class LateMixinLoader implements ILateMixinLoader {
         mixins.add("MixinTileEntityGrinderFluid");
         mixins.add("MixinTileEntityFactoryInventory");
         mixins.add("MixinMFRLiquidMover");
+        if (ModConfig.autoSpawnerSoulVials) {
+            mixins.add("MixinAutoSpawnerSoulVials");
+            mixins.add("MixinSlotReusableSafariNet");
+        }
         return mixins;
     }
 }
