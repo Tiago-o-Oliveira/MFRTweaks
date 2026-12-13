@@ -12,7 +12,6 @@ import net.minecraft.item.ItemStack;
 import cpw.mods.fml.common.registry.GameRegistry;
 import powercrystals.minefactoryreloaded.MFRRegistry;
 import powercrystals.minefactoryreloaded.api.HarvestType;
-import powercrystals.minefactoryreloaded.farmables.fertilizables.FertilizableIGrowable;
 import powercrystals.minefactoryreloaded.farmables.harvestables.HarvestableStandard;
 import powercrystals.minefactoryreloaded.farmables.harvestables.HarvestableTreeLeaves;
 import powercrystals.minefactoryreloaded.farmables.harvestables.HarvestableWood;
@@ -55,7 +54,7 @@ public final class BiomesOPlentyCompat {
                 report.add("Biomes O' Plenty", "sapling " + Report.name(item));
             }
             if (b instanceof IGrowable && !MFRRegistry.getFertilizables().containsKey(b)) {
-                MFRRegistry.registerFertilizable(new FertilizableIGrowable(b));
+                MFRRegistry.registerFertilizable(new RespectfulFertilizable(b));
             }
         }
         Block bamboo = block("bamboo");

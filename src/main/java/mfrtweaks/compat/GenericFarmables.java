@@ -21,7 +21,6 @@ import net.minecraftforge.oredict.OreDictionary;
 import mfrtweaks.MFRTweaks;
 import mfrtweaks.ModConfig;
 import powercrystals.minefactoryreloaded.MFRRegistry;
-import powercrystals.minefactoryreloaded.farmables.fertilizables.FertilizableIGrowable;
 import powercrystals.minefactoryreloaded.farmables.harvestables.HarvestableTreeLeaves;
 import powercrystals.minefactoryreloaded.farmables.harvestables.HarvestableWood;
 import powercrystals.minefactoryreloaded.farmables.plantables.PlantableCropPlant;
@@ -74,7 +73,7 @@ public final class GenericFarmables {
                 report.add("Planter: saplings", Report.name(item));
             }
             if (b instanceof IGrowable && !MFRRegistry.getFertilizables().containsKey(b)) {
-                MFRRegistry.registerFertilizable(new FertilizableIGrowable(b));
+                MFRRegistry.registerFertilizable(new RespectfulFertilizable(b));
                 report.add("Fertilizer: saplings", Report.name(b));
             }
         }
@@ -85,7 +84,7 @@ public final class GenericFarmables {
                 report.add("Harvester: crops", Report.name(b));
             }
             if (b instanceof IGrowable && !MFRRegistry.getFertilizables().containsKey(b)) {
-                MFRRegistry.registerFertilizable(new FertilizableIGrowable(b));
+                MFRRegistry.registerFertilizable(new RespectfulFertilizable(b));
                 report.add("Fertilizer: crops", Report.name(b));
             }
         }

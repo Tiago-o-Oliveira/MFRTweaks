@@ -13,6 +13,7 @@ import mfrtweaks.compat.BiomesOPlentyCompat;
 import mfrtweaks.compat.BotaniaCompat;
 import mfrtweaks.compat.NetherliciousCompat;
 import mfrtweaks.compat.ThaumcraftCompat;
+import mfrtweaks.compat.ThaumicTinkererCompat;
 import mfrtweaks.compat.EtFuturumCompat;
 import mfrtweaks.compat.Ranchables;
 import mfrtweaks.compat.GenericFarmables;
@@ -48,6 +49,7 @@ public class MFRTweaks {
         if (ModConfig.biomesOPlenty && Loader.isModLoaded("BiomesOPlenty")) safely("Biomes O' Plenty", () -> BiomesOPlentyCompat.register(report));
         if (ModConfig.etFuturum && Loader.isModLoaded("etfuturum")) safely("Et Futurum Requiem", () -> EtFuturumCompat.register(report));
         if (ModConfig.thaumcraft && Loader.isModLoaded("Thaumcraft")) safely("Thaumcraft", () -> ThaumcraftCompat.register(report));
+        if (ModConfig.thaumcraft && Loader.isModLoaded("ThaumicTinkerer")) safely("Thaumic Tinkerer", () -> ThaumicTinkererCompat.register(report));
         if (ModConfig.botania && Loader.isModLoaded("Botania")) safely("Botania", () -> BotaniaCompat.register(report));
         if (ModConfig.netherlicious && Loader.isModLoaded("netherlicious")) safely("Netherlicious", () -> NetherliciousCompat.register(report));
         safely("automatic farmables", () -> GenericFarmables.register(report));
