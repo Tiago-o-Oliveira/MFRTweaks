@@ -65,6 +65,9 @@ Uses the GTNH RetroFuturaGradle template: run `./gradlew build`. MFR and CoFH Co
 
 ## Credits
 
+Written by Claude (Anthropic) for Tiago Oliveira's modpack.
+
+
 MineFactory Reloaded is by PowerCrystals, skyboy and contributors. Some ideas come from Industrial Foregoing (MIT). This addon contains none of MFR's code.
 
 ## License
