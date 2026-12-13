@@ -28,6 +28,10 @@ public final class ModConfig {
     public static int etFuturumDebrisWeight = 4;
     public static int etFuturumMudSludgeWeight = 15;
     public static boolean inheritRanchables = true;
+    public static boolean thaumcraft = true;
+    public static boolean thaumcraftProtectEtherealBloom = true;
+    public static boolean botania = true;
+    public static boolean netherlicious = true;
     public static String[] autoBlacklist = new String[0];
     public static boolean writeReport = true;
 
@@ -35,6 +39,12 @@ public final class ModConfig {
     public static boolean bossesSafariNet = true;
     public static boolean bossesAutoSpawner = true;
     public static boolean bossesGrinder = true;
+    public static String[] extraBosses = {
+        "twilightforest.entity.boss.EntityTFMinoshroom", "twilightforest.entity.boss.EntityTFKnightPhantom",
+        "twilightforest.entity.boss.EntityTFYetiAlpha", "twilightforest.entity.boss.EntityTFHydraPart",
+        "twilightforest.entity.boss.EntityTFHydraHead", "twilightforest.entity.boss.EntityTFHydraNeck",
+        "twilightforest.entity.boss.EntityTFNagaSegment", "twilightforest.entity.EntityTFKingSpider",
+        "twilightforest.entity.passive.EntityTFQuestRam" };
     public static String[] safariNetBlacklist = new String[0];
     public static String[] autoSpawnerBlacklist = new String[0];
     public static String[] grinderBlacklist = new String[0];
@@ -102,6 +112,16 @@ public final class ModConfig {
         inheritRanchables = c.getBoolean("inheritRanchables", CAT_COMPAT, inheritRanchables,
             "Mod animals that extend a ranchable vanilla animal (cow, mooshroom, sheep, chicken, squid) can be ranched like it."
                 + " MFR only matches the exact class.");
+        thaumcraft = c.getBoolean("thaumcraft", CAT_COMPAT, thaumcraft, "Thaumcraft tweaks (see thaumcraftProtectEtherealBloom).");
+        thaumcraftProtectEtherealBloom = c.getBoolean("thaumcraftProtectEtherealBloom", CAT_COMPAT, thaumcraftProtectEtherealBloom,
+            "MFR's Harvester cuts every Thaumcraft plant past the saplings, including Ethereal Blooms planted to clean taint."
+                + " When on, it leaves Ethereal Blooms alone and still harvests shimmerleaf, cinderpearl and vishroom.");
+        botania = c.getBoolean("botania", CAT_COMPAT, botania,
+            "Botania: the Harvester picks mystical flowers and glimmering mushrooms; the Planter plants them."
+                + " Mystical flowers are deliberately not given to the Fertilizer, which would turn them into tall flowers.");
+        netherlicious = c.getBoolean("netherlicious", CAT_COMPAT, netherlicious,
+            "Netherlicious: crimson/warped/soggy wart, hellder berries, abyssal oat, devilish maize, ghastly gourds,"
+                + " infernal reed, fungi and huge fungi, nylium for the Fertilizer.");
         autoBlacklist = c.getStringList("autoBlacklist", CAT_COMPAT, autoBlacklist,
             "Block or item registry names (modid:name) the automatic registration must skip.");
         writeReport = c.getBoolean("writeReport", CAT_COMPAT, writeReport,
@@ -114,6 +134,9 @@ public final class ModConfig {
             "The Auto-Spawner cannot spawn boss mobs.");
         bossesGrinder = c.getBoolean("bossesGrinder", CAT_BLACKLIST, bossesGrinder,
             "The Grinder ignores boss mobs.");
+        extraBosses = c.getStringList("extraBosses", CAT_BLACKLIST, extraBosses,
+            "Entity classes treated as bosses by the boss options above even though they show no boss health bar"
+                + " (mini-bosses, boss body parts). Missing classes are skipped.");
         safariNetBlacklist = c.getStringList("safariNet", CAT_BLACKLIST, safariNetBlacklist, "Extra entities safari nets cannot capture.");
         autoSpawnerBlacklist = c.getStringList("autoSpawner", CAT_BLACKLIST, autoSpawnerBlacklist, "Extra entities the Auto-Spawner cannot spawn.");
         grinderBlacklist = c.getStringList("grinder", CAT_BLACKLIST, grinderBlacklist, "Extra entities the Grinder ignores.");

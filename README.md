@@ -25,7 +25,17 @@ All options are in `config/mfrtweaks.cfg`. After each launch, `config/mfrtweaks-
   * the Fertilizer works on everything EFR lets you bone-meal (moss, nylium, pink petals, bamboo, berries, fungi);
   * brown mooshrooms are ranched like red ones;
   * mud is added as a Sludge Boiler drop, and ancient debris to the Laser Drill (black focus, small weight). Both weights are configurable, and 0 turns them off.
-* **Ranching mod animals**: MFR's Rancher only recognises the exact vanilla class. Any mod animal that extends a cow, sheep, chicken, squid or mooshroom is now ranched the same way.
+* **Netherlicious** (no MFR support of its own; its seeds plant through their own code, so the automatic pass can't see them):
+  * crimson, warped and soggy wart: harvested when ripe, planted from wart items on soul sand, soul soil, soul farmland, nylium or wart blocks;
+  * abyssal oat and devilish maize: harvested, planted on soul farmland, fertilized;
+  * ghastly gourds: harvested like pumpkins, with stems that can be fertilized;
+  * hellder berries: picked by the Harvester and the Fruit Picker without breaking the bush;
+  * infernal reed: harvested like sugar cane;
+  * fungi: the Planter places them; the Harvester cuts huge fungi, including stems, wart blocks and shroomlights; the Fertilizer works on nylium.
+* **Botania**: the Harvester picks mystical flowers and glimmering mushrooms, and the Planter replants them in the same colour. Functional flowers are never touched. Mystical flowers are deliberately kept away from the Fertilizer, because bone meal turns them into tall flowers, and those drop nothing.
+* **Thaumcraft**: MFR already supports its trees, plants, mana beans, pechs and golems. The one fix is that the Harvester no longer cuts Ethereal Blooms, which players plant to clean taint. Shimmerleaf, cinderpearl and vishroom are still harvested.
+* **Twilight Forest**: MFR already supports its trees, plants and bighorn sheep. The fix: mini-bosses and boss parts that have no boss health bar now get the boss blacklists through `extraBosses`. Among these are the Minoshroom, Knight Phantom, Alpha Yeti, King Spider and Hydra/Naga parts. Previously the Minoshroom could be caught in a safari net, and the Auto-Spawner had no TF boss blacklist at all.
+* **Ranching mod animals**: MFR's Rancher only recognises the exact vanilla class. Any mod animal that extends a cow, sheep, chicken, squid or mooshroom is now ranched the same way. Animals whose mod changes what right-clicking them does are skipped; for example, Twilight Forest deer refuse buckets, so the Rancher won't milk them.
 * **Boss blacklists**: every entity with a boss health bar is kept out of safari nets, the Auto-Spawner and the Grinder. You can add more entity names in the config.
 * **Laser Drill**: each ore is swapped for the same ore-dictionary ore from a preferred mod (`gregtech` by default). GregTech ores that MFR does not list are added, but only if some mod provides them. Weights and focus colours are configurable.
 * **Experience fluids**: the Auto-Enchanter, Auto-Spawner, Auto-Anvil, Auto-Disenchanter and Block Smasher accept EnderIO/OpenBlocks `xpjuice`, converted by experience value (20 mB of xpjuice = 66.67 mB of essence). The conversion rounds down, so it never creates experience. You can also make the Grinder and Sewer output `xpjuice` instead of mob essence.

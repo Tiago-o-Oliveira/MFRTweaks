@@ -1,6 +1,9 @@
 package mfrtweaks.compat;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
@@ -18,10 +21,11 @@ public final class Blacklists {
     @SuppressWarnings("unchecked")
     public static void register(Report report) {
         Map<String, Class<?>> byName = (Map<String, Class<?>>) (Map<?, ?>) EntityList.stringToClassMapping;
+        Set<String> extra = new HashSet<>(Arrays.asList(ModConfig.extraBosses));
         for (Map.Entry<String, Class<?>> e : byName.entrySet()) {
             Class<?> c = e.getValue();
-            if (c == null || !IBossDisplayData.class.isAssignableFrom(c) || !EntityLivingBase.class.isAssignableFrom(c))
-                continue;
+            if (c == null || !EntityLivingBase.class.isAssignableFrom(c)) continue;
+            if (!IBossDisplayData.class.isAssignableFrom(c) && !extra.contains(c.getName())) continue;
             String what = "";
             if (ModConfig.bossesSafariNet && !MFRRegistry.getSafariNetBlacklist().contains(c)) {
                 MFRRegistry.registerSafariNetBlacklist(c);
