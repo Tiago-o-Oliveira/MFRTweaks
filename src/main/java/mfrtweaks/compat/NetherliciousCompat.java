@@ -15,7 +15,6 @@ import net.minecraft.item.ItemStack;
 import cpw.mods.fml.common.registry.GameRegistry;
 import powercrystals.minefactoryreloaded.MFRRegistry;
 import powercrystals.minefactoryreloaded.api.HarvestType;
-import powercrystals.minefactoryreloaded.farmables.fertilizables.FertilizableIGrowable;
 import powercrystals.minefactoryreloaded.farmables.fertilizables.FertilizableStemPlants;
 import powercrystals.minefactoryreloaded.farmables.harvestables.HarvestableCropPlant;
 import powercrystals.minefactoryreloaded.farmables.harvestables.HarvestableGourd;
@@ -70,7 +69,7 @@ public final class NetherliciousCompat {
                 report.add(SECTION, "Harvester: " + n);
             }
             if (b instanceof IGrowable && !MFRRegistry.getFertilizables().containsKey(b)) {
-                MFRRegistry.registerFertilizable(new FertilizableIGrowable(b));
+                MFRRegistry.registerFertilizable(new RespectfulFertilizable(b));
                 report.add(SECTION, "Fertilizer: " + n);
             }
         }
@@ -134,7 +133,7 @@ public final class NetherliciousCompat {
             }
         }
         for (Block b : nylium) if (b instanceof IGrowable && !MFRRegistry.getFertilizables().containsKey(b)) {
-            MFRRegistry.registerFertilizable(new FertilizableIGrowable(b));
+            MFRRegistry.registerFertilizable(new RespectfulFertilizable(b));
             report.add(SECTION, "Fertilizer: " + Report.name(b));
         }
     }

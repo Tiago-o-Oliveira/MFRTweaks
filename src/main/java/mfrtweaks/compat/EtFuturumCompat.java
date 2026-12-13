@@ -12,7 +12,6 @@ import mfrtweaks.ModConfig;
 import powercrystals.minefactoryreloaded.MFRRegistry;
 import powercrystals.minefactoryreloaded.api.HarvestType;
 import powercrystals.minefactoryreloaded.api.IFactoryRanchable;
-import powercrystals.minefactoryreloaded.farmables.fertilizables.FertilizableIGrowable;
 import powercrystals.minefactoryreloaded.farmables.harvestables.HarvestableStandard;
 import powercrystals.minefactoryreloaded.farmables.harvestables.HarvestableTreeLeaves;
 import powercrystals.minefactoryreloaded.farmables.plantables.PlantableStandard;
@@ -115,7 +114,7 @@ public final class EtFuturumCompat {
             "moss_block", "pink_petals", "cave_vine", "cave_vine_plant" }) {
             Block b = block(n);
             if (b instanceof IGrowable && !MFRRegistry.getFertilizables().containsKey(b)) {
-                MFRRegistry.registerFertilizable(new FertilizableIGrowable(b));
+                MFRRegistry.registerFertilizable(new RespectfulFertilizable(b));
                 report.add(SECTION, "Fertilizer: " + n);
             }
         }
