@@ -101,6 +101,9 @@ public final class ModConfig {
     public static boolean harvesterNodeBudget = true;
     public static int harvesterNodesPerTick = 1024;
 
+    // auto-spawner
+    public static boolean autoSpawnerSoulVials = true;
+
     // grinder
     public static boolean grinderFakePlayer = true;
     public static int grinderLooting = 0;
@@ -207,6 +210,10 @@ public final class ModConfig {
             "Limit how many queued tree blocks one Harvester may examine in a single tick.");
         harvesterNodesPerTick = c.getInt("nodesPerTick", CAT_HARVESTER, harvesterNodesPerTick, 16, 65536,
             "Queued tree blocks examined per tick when nodeBudget is on.");
+
+        autoSpawnerSoulVials = c.getBoolean("autoSpawnerSoulVials", CAT_BLACKLIST, autoSpawnerSoulVials,
+            "The Auto-Spawner also accepts filled Ender IO soul vials (same data as a reusable safari net). Its"
+                + " blacklists still apply. Needs a restart.");
 
         c.setCategoryComment(CAT_GRINDER, "Grinder kill handling.");
         grinderFakePlayer = c.getBoolean("fakePlayerKills", CAT_GRINDER, grinderFakePlayer,

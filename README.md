@@ -36,6 +36,7 @@ All options are in `config/mfrtweaks.cfg`. After each launch, `config/mfrtweaks-
 * **Thaumcraft**: MFR already supports its trees, plants, mana beans, pechs and golems. The one fix is that the Harvester no longer cuts Ethereal Blooms, which players plant to clean taint. Shimmerleaf, cinderpearl and vishroom are still harvested.
 * **Twilight Forest**: MFR already supports its trees, plants and bighorn sheep. The fix: mini-bosses and boss parts that have no boss health bar now get the boss blacklists through `extraBosses`. Among these are the Minoshroom, Knight Phantom, Alpha Yeti, King Spider and Hydra/Naga parts. Previously the Minoshroom could be caught in a safari net, and the Auto-Spawner had no TF boss blacklist at all.
 * **Ranching mod animals**: MFR's Rancher only recognises the exact vanilla class. Any mod animal that extends a cow, sheep, chicken, squid or mooshroom is now ranched the same way. Animals whose mod changes what right-clicking them does are skipped; for example, Twilight Forest deer refuse buckets, so the Rancher won't milk them.
+* **Ender IO soul vials in the Auto-Spawner**: a filled soul vial stores a mob the same way a reusable safari net does, so the Auto-Spawner accepts one in its slot, both by hand and through pipes. Its blacklists still apply. The option is `autoSpawnerSoulVials`.
 * **Boss blacklists**: every entity with a boss health bar is kept out of safari nets, the Auto-Spawner and the Grinder. You can add more entity names in the config.
 * **Laser Drill**:
   * each ore is swapped for the same ore-dictionary ore from the most preferred installed mod (GregTech, then Thermal Foundation, Metallurgy, IC2, Mekanism);
@@ -63,6 +64,9 @@ Every fix can be turned off in the config.
 Uses the GTNH RetroFuturaGradle template: run `./gradlew build`. MFR and CoFH Core are fetched from Curse Maven and deobfuscated at build time. `stubs/compile-stubs.jar` contains two empty interfaces (AE2 `ICrankable`, BuildCraft `IPipeConnection`). MFR's classes declare these interfaces, so javac needs them; they are used at compile time only.
 
 ## Credits
+
+Written by Claude (Anthropic) for Tiago Oliveira's modpack.
+
 
 MineFactory Reloaded is by PowerCrystals, skyboy and contributors. Some ideas come from Industrial Foregoing (MIT). This addon contains none of MFR's code.
 

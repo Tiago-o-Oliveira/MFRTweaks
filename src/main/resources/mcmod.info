@@ -6,7 +6,7 @@
   "version": "${modVersion}",
   "mcversion": "${minecraftVersion}",
   "url": "",
-  "authorList": ["port"],
+  "authorList": ["Claude (Anthropic)"],
   "credits": "MineFactory Reloaded by PowerCrystals, skyboy and contributors. Industrial Foregoing (MIT) for ideas.",
   "logoFile": "",
   "screenshots": [],
