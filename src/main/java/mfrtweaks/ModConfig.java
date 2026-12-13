@@ -51,8 +51,9 @@ public final class ModConfig {
 
     // laser drill
     public static boolean laserPreferMods = true;
-    public static String[] laserPreferredMods = { "gregtech" };
-    public static String[] laserExtraOres = {
+    /** Defaults before 0.4.0, used to update configs that still hold them. */
+    private static final String[] OLD_PREFERRED_MODS = { "gregtech" };
+    private static final String[] OLD_EXTRA_ORES = {
         "oreBauxite=40", "oreIlmenite=20", "oreGalena=40", "oreSphalerite=40", "orePyrite=40",
         "oreChalcopyrite=40", "oreTetrahedrite=40", "oreMagnetite=60", "oreCassiterite=40",
         "oreGarnierite=30", "orePentlandite=30", "oreCobaltite=20", "oreScheelite=10", "oreTungstate=10",
@@ -60,6 +61,33 @@ public final class ModConfig {
         "oreRockSalt=40", "oreLepidolite=20", "oreSpodumene=20", "oreStibnite=20", "oreSaltpeter=30",
         "oreSoapstone=20", "oreTalc=20", "oreGlauconite=20", "oreBeryllium=10", "oreThorium=10",
         "oreUraninite=10", "orePitchblende=10", "oreChromite=10", "oreVanadiumMagnetite=10" };
+
+    public static final String[] DEFAULT_PREFERRED_MODS = { "gregtech", "ThermalFoundation", "Metallurgy", "IC2",
+        "Mekanism" };
+    public static final String[] DEFAULT_EXTRA_ORES = {
+        // GregTech (skipped when GregTech is not installed)
+        "oreBauxite=40", "oreIlmenite=20", "oreGalena=40", "oreSphalerite=40", "orePyrite=40",
+        "oreChalcopyrite=40", "oreTetrahedrite=40", "oreMagnetite=60", "oreCassiterite=40",
+        "oreGarnierite=30", "orePentlandite=30", "oreCobaltite=20", "oreScheelite=10", "oreTungstate=10",
+        "oreMolybdenite=20", "oreBastnasite=20", "oreMonazite=20", "oreGraphite=30", "oreSalt=40",
+        "oreRockSalt=40", "oreLepidolite=20", "oreSpodumene=20", "oreStibnite=20", "oreSaltpeter=30",
+        "oreSoapstone=20", "oreTalc=20", "oreGlauconite=20", "oreBeryllium=10", "oreThorium=10",
+        "oreUraninite=10", "orePitchblende=10", "oreChromite=10", "oreVanadiumMagnetite=10",
+        // Metallurgy 4, overworld (weight by mining level: 1=40, 2=30, 3=20, 4=12, 5=8)
+        "oreManganese=30=7", "orePrometheum=40=13", "oreDeepIron=40=11", "oreInfuscolium=40=2",
+        "oreOureclase=30=1", "oreAstralSilver=20=3", "oreCarmot=20=4", "oreRubracium=20=14",
+        "oreOrichalcum=12=5", "oreAtlarus=8=4",
+        // Metallurgy 4, nether and end
+        "oreIgnatius=40=1", "oreShadowIron=40=12", "oreLemurite=40=0", "oreMidasium=30=4", "oreVyroxeres=30=5",
+        "oreCeruclase=30=9", "oreAlduorite=30=3", "oreKalendrite=20=10", "oreVulcanite=12=14",
+        "oreSanguinite=8=14", "oreEximite=20=10", "oreMeutoite=20=10",
+        // Metallurgy 4, utility
+        "orePhosphorite=40=0", "oreBitumen=40=15", "orePotash=40=12",
+        // Applied Energistics 2, Draconic Evolution
+        "oreChargedCertusQuartz=15=9", "oreDraconium=5=10" };
+
+    public static String[] laserPreferredMods = DEFAULT_PREFERRED_MODS;
+    public static String[] laserExtraOres = DEFAULT_EXTRA_ORES;
 
     // xp fluids
     public static boolean xpAcceptForeign = true;
@@ -78,6 +106,13 @@ public final class ModConfig {
     public static int grinderLooting = 0;
 
     private static Configuration config;
+
+    /** Replace a laser drill list that still equals an old default (i.e. the player never edited it). */
+    private static void migrate(Configuration c, String key, String[] oldDefault, String[] newDefault) {
+        if (!c.getCategory(CAT_LASER).containsKey(key)) return;
+        net.minecraftforge.common.config.Property p = c.getCategory(CAT_LASER).get(key);
+        if (java.util.Arrays.equals(p.getStringList(), oldDefault)) p.set(newDefault);
+    }
 
     private ModConfig() {}
 
@@ -144,8 +179,12 @@ public final class ModConfig {
         c.setCategoryComment(CAT_LASER, "Laser Drill ore list.");
         laserPreferMods = c.getBoolean("preferMods", CAT_LASER, laserPreferMods,
             "Swap each Laser Drill ore for the same ore dictionary ore from the first mod in 'preferredMods' that has it.");
-        laserPreferredMods = c.getStringList("preferredMods", CAT_LASER, laserPreferredMods, "Mod ids, most preferred first.");
-        laserExtraOres = c.getStringList("extraOres", CAT_LASER, laserExtraOres,
+        // 0.4.0: configs still holding the GregTech-only defaults get the new ones
+        migrate(c, "preferredMods", OLD_PREFERRED_MODS, DEFAULT_PREFERRED_MODS);
+        migrate(c, "extraOres", OLD_EXTRA_ORES, DEFAULT_EXTRA_ORES);
+        laserPreferredMods = c.getStringList("preferredMods", CAT_LASER, DEFAULT_PREFERRED_MODS,
+            "Mod ids, most preferred first. Mods that aren't installed are skipped.");
+        laserExtraOres = c.getStringList("extraOres", CAT_LASER, DEFAULT_EXTRA_ORES,
             "Extra ores, as oreDictName=weight or oreDictName=weight=focusColor (0-15). Skipped if no mod adds the ore.");
 
         c.setCategoryComment(CAT_XP, "Experience fluid interoperability. MFR mob essence is 66.67 mB per experience point.");
