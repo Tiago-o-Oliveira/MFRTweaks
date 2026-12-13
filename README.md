@@ -62,3 +62,7 @@ Uses the GTNH RetroFuturaGradle template: run `./gradlew build`. MFR and CoFH Co
 ## Credits
 
 MineFactory Reloaded is by PowerCrystals, skyboy and contributors. Some ideas come from Industrial Foregoing (MIT). This addon contains none of MFR's code.
+
+## License
+
+MIT (see LICENSE). MineFactory Reloaded, CoFH Core and the mods it supports keep their own licenses; none of their code is included.
