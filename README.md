@@ -17,6 +17,15 @@ All options are in `config/mfrtweaks.cfg`. After each launch, `config/mfrtweaks-
   * logs, leaves, giant flower petals and saplings;
   * bamboo, harvested like sugar cane;
   * apples and persimmons, picked by the Fruit Picker without destroying the leaves.
+* **Et Futurum Requiem** (it has no MFR support of its own). The automatic pass already covers EFR's logs, leaves, saplings (cherry, mangrove), beetroot and beetroot seeds. The explicit support adds:
+  * sweet berry bushes: the Harvester and the Fruit Picker pick ripe berries and leave the bush at its first growth stage, the same as right-clicking. The Planter plants sweet berries.
+  * glow berries on cave vines, for the Fruit Picker;
+  * bamboo, harvested like sugar cane and planted from bamboo items;
+  * crimson and warped fungi: the Planter places them, the Fertilizer grows them into huge fungi on matching nylium, and the Harvester cuts the stems, wart blocks and shroomlights;
+  * the Fertilizer works on everything EFR lets you bone-meal (moss, nylium, pink petals, bamboo, berries, fungi);
+  * brown mooshrooms are ranched like red ones;
+  * mud is added as a Sludge Boiler drop, and ancient debris to the Laser Drill (black focus, small weight). Both weights are configurable, and 0 turns them off.
+* **Ranching mod animals**: MFR's Rancher only recognises the exact vanilla class. Any mod animal that extends a cow, sheep, chicken, squid or mooshroom is now ranched the same way.
 * **Boss blacklists**: every entity with a boss health bar is kept out of safari nets, the Auto-Spawner and the Grinder. You can add more entity names in the config.
 * **Laser Drill**: each ore is swapped for the same ore-dictionary ore from a preferred mod (`gregtech` by default). GregTech ores that MFR does not list are added, but only if some mod provides them. Weights and focus colours are configurable.
 * **Experience fluids**: the Auto-Enchanter, Auto-Spawner, Auto-Anvil, Auto-Disenchanter and Block Smasher accept EnderIO/OpenBlocks `xpjuice`, converted by experience value (20 mB of xpjuice = 66.67 mB of essence). The conversion rounds down, so it never creates experience. You can also make the Grinder and Sewer output `xpjuice` instead of mob essence.

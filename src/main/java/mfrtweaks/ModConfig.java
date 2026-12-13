@@ -24,6 +24,10 @@ public final class ModConfig {
     public static boolean autoCrops = true;
     public static boolean autoSeeds = true;
     public static boolean biomesOPlenty = true;
+    public static boolean etFuturum = true;
+    public static int etFuturumDebrisWeight = 4;
+    public static int etFuturumMudSludgeWeight = 15;
+    public static boolean inheritRanchables = true;
     public static String[] autoBlacklist = new String[0];
     public static boolean writeReport = true;
 
@@ -88,6 +92,16 @@ public final class ModConfig {
             "Register unhandled seed items (IPlantable items that plant a crop) for the Planter.");
         biomesOPlenty = c.getBoolean("biomesOPlenty", CAT_COMPAT, biomesOPlenty,
             "Biomes O' Plenty support: logs, leaves, petals, saplings, bamboo, and apple/persimmon picking with the Fruit Picker.");
+        etFuturum = c.getBoolean("etFuturum", CAT_COMPAT, etFuturum,
+            "Et Futurum Requiem support: sweet berries (Harvester and Fruit Picker), glow berries (Fruit Picker), bamboo,"
+                + " crimson/warped fungi and huge fungi, brown mooshrooms (Rancher), bone-mealable blocks (Fertilizer).");
+        etFuturumDebrisWeight = c.getInt("etFuturumDebrisWeight", CAT_COMPAT, etFuturumDebrisWeight, 0, 1000,
+            "Laser Drill weight for Et Futurum ancient debris ('oreDebris'). 0 = never. Vanilla diamond ore is 50 for comparison.");
+        etFuturumMudSludgeWeight = c.getInt("etFuturumMudSludgeWeight", CAT_COMPAT, etFuturumMudSludgeWeight, 0, 1000,
+            "Sludge Boiler weight for Et Futurum mud. 0 = never. MFR's clay is 30.");
+        inheritRanchables = c.getBoolean("inheritRanchables", CAT_COMPAT, inheritRanchables,
+            "Mod animals that extend a ranchable vanilla animal (cow, mooshroom, sheep, chicken, squid) can be ranched like it."
+                + " MFR only matches the exact class.");
         autoBlacklist = c.getStringList("autoBlacklist", CAT_COMPAT, autoBlacklist,
             "Block or item registry names (modid:name) the automatic registration must skip.");
         writeReport = c.getBoolean("writeReport", CAT_COMPAT, writeReport,

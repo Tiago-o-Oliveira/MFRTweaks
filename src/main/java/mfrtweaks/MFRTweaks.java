@@ -10,6 +10,8 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import mfrtweaks.compat.Blacklists;
 import mfrtweaks.compat.BiomesOPlentyCompat;
+import mfrtweaks.compat.EtFuturumCompat;
+import mfrtweaks.compat.Ranchables;
 import mfrtweaks.compat.GenericFarmables;
 import mfrtweaks.compat.LaserOres;
 import mfrtweaks.compat.Report;
@@ -41,7 +43,9 @@ public class MFRTweaks {
     public void loadComplete(FMLLoadCompleteEvent event) {
         Report report = new Report();
         if (ModConfig.biomesOPlenty && Loader.isModLoaded("BiomesOPlenty")) safely("Biomes O' Plenty", () -> BiomesOPlentyCompat.register(report));
+        if (ModConfig.etFuturum && Loader.isModLoaded("etfuturum")) safely("Et Futurum Requiem", () -> EtFuturumCompat.register(report));
         safely("automatic farmables", () -> GenericFarmables.register(report));
+        if (ModConfig.inheritRanchables) safely("ranchable subclasses", () -> Ranchables.register(report));
         safely("blacklists", () -> Blacklists.register(report));
         safely("laser drill ores", () -> LaserOres.register(report));
         report.write();
